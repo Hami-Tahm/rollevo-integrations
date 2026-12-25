@@ -1,0 +1,12 @@
+{
+  "name": "rollevo",
+  "displayName": "Rollevo",
+  "version": "1.0.0",
+  "description": "Calculate overdue balances, compare receivables aging periods and draft invoice follow-ups from aggregate US business data.",
+  "author": {"name":"Rollevo","url":"https://rollevo.com/"},
+  "homepage": "https://rollevo.com/agents/",
+  "repository": "https://github.com/Hami-Tahm/rollevo-integrations",
+  "keywords": ["receivables","invoice","aging","accounting","mcp"],
+  "logo": "assets/rollevo.svg",
+  "mcpServers": "mcp.json"
+}
