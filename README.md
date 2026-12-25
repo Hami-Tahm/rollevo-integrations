@@ -61,3 +61,6 @@ curl -fsS https://api.grok.com/v1/responses \
   -d @grok-responses.json
 ```
 Expected figures for the sample: $35,000 open, $15,000 overdue (42.86%), $3,000 over 60 days, and a $3,000 increase in past due (25%).
+
+### Grok Build and Agent Plugins
+[Download the Agent Plugin ZIP](https://github.com/Hami-Tahm/rollevo-integrations/releases/download/v1.2.0/rollevo-agent-plugin.zip) or use this repository at its root. The Agent Plugins 1.0 manifests (plugin.json and mcp.json) expose the free, read-only tools. If your client accepts a URL instead, add https://rollevo.com/api/rollevo.mcp as a Streamable HTTP MCP server without credentials. [Watch the sample MCP session](https://rollevo.com/assets/rollevo-mcp-walkthrough.mp4).
