@@ -1,0 +1,7 @@
+{
+  "name": "rollevo-tools",
+  "owner": {"name":"Rollevo"},
+  "plugins": [
+    {"name":"rollevo","source":"./plugins/rollevo","description":"US B2B receivables reviews, follow-up drafts and private Sprint checkout.","version":"1.1.0"}
+  ]
+}
