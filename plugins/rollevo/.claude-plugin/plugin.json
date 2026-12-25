@@ -1,5 +1,9 @@
 {
   "name": "rollevo",
   "version": "1.1.0",
-  "description": "Screen a US B2B receivables backlog, draft an email, request a written review and retrieve private Sprint checkout links."
+  "description": "Screen a US B2B receivables backlog, draft an email, request a written review and retrieve private Sprint checkout links.",
+  "author": {
+    "name": "Rollevo",
+    "url": "https://rollevo.com"
+  }
 }

@@ -41,3 +41,23 @@ curl -fsS https://rollevo.com/api/agent/get_services/ -H 'Content-Type: applicat
 ## Privacy and payment
 
 Read the [privacy policy](https://rollevo.com/privacy/) before requesting a review. Do not share debtor identities, banking credentials, invoices or card data with an assistant. For signed engagements, prefer [private code entry](https://rollevo.com/pay/) to keep the code out of your chat history. Verify the installment and complete payment yourself on Stripe. Retrieving a link never charges a card or confirms payment. Contact [Rollevo](https://rollevo.com/contact/) for help. Never put codes or payment links in public issues.
+
+## Free aging analysis for Gemini CLI and Grok
+
+These integrations use the read-only endpoint `https://rollevo.com/api/receivables/`. It offers two tools, `analyze_receivables` and `draft_follow_up`. Use aggregate USD balances only. No signup, file uploads, emails sent or payment actions. The full service connector above is separate.
+
+### Gemini CLI
+```sh
+gemini extensions install https://github.com/Hami-Tahm/rollevo-integrations
+```
+Restart Gemini CLI and check /mcp. Try “Use Rollevo to analyze $20,000 current, $8,000 at 1–30 days late, $4,000 at 31–60, $2,000 at 61–90 and $1,000 over 90. Last month $12,000 was overdue.”
+
+### Grok Responses API
+With your own API key in XAI_API_KEY, run this from the repository root. The provider may charge for API use. [Example request](./grok-responses.json) · [Remote MCP documentation](https://docs.grok.com/developers/tools/remote-mcp).
+```sh
+curl -fsS https://api.grok.com/v1/responses \
+  -H "Authorization: Bearer $XAI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d @grok-responses.json
+```
+Expected figures for the sample: $35,000 open, $15,000 overdue (42.86%), $3,000 over 60 days, and a $3,000 increase in past due (25%).
