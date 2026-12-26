@@ -1,0 +1,5 @@
+{
+  "name": "rollevo-aging",
+  "version": "1.3.0",
+  "description": "Analyze aggregate US B2B receivables and draft invoice follow-ups for human review. No uploads, sending or payments."
+}

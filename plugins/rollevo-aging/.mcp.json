@@ -1,0 +1,1 @@
+{"mcpServers":{"rollevo":{"type":"http","url":"https://rollevo.com/api/rollevo.mcp","extensions":{"com.openai":{"auth":{"type":"none"}}}}}}

@@ -1,0 +1,96 @@
+{
+  "name": "rollevo-aging",
+  "version": "1.3.0",
+  "description": "Analyze US business receivables aging and draft invoice follow-ups using aggregate balances and invoice status.",
+  "author": {
+    "name": "Rollevo",
+    "url": "https://rollevo.com/"
+  },
+  "homepage": "https://rollevo.com/agents/",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Rollevo",
+    "shortDescription": "Analyze overdue invoices",
+    "longDescription": "See how much of your open accounts receivable balance is past due. Provide five US dollar aging totals to calculate the overdue share, balances more than 60 days late, and the change since last period. Draft a follow-up email for an approved invoice, missing document, dispute or reported payment. Rollevo uses placeholders and never sends messages. No login or invoice uploads required.",
+    "developerName": "Tahm Digital Ventures Inc.",
+    "category": "Finance",
+    "websiteURL": "https://rollevo.com/agents/",
+    "supportURL": "https://rollevo.com/contact/",
+    "privacyPolicyURL": "https://rollevo.com/privacy/",
+    "termsOfServiceURL": "https://rollevo.com/terms/",
+    "defaultPrompt": [
+      "Analyze my USD aging totals: $10,000 current, $2,000 at 1\u201330 days, $800 at 31\u201360, $500 at 61\u201390 and $200 over 90 days past due.",
+      "Draft a polite email asking for a payment date on an approved invoice.",
+      "Compare $4,000 past due last month with $8,000 current and $1,000 in each of the four overdue buckets now."
+    ],
+    "brandColor": "#183E35",
+    "logo": "./assets/rollevo.png",
+    "capabilities": [
+      "Analyze receivables aging",
+      "Draft invoice follow-ups"
+    ]
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Calculate overdue share",
+              "prompt": "Analyze my USD aging totals: $10,000 current, $2,000 at 1\u201330 days, $800 at 31\u201360, $500 at 61\u201390 and $200 over 90 days past due.",
+              "expected_behavior": "Return $13,500 open and $3,500 overdue, or 25.93% of open balances.",
+              "tools_triggered": "analyze_receivables"
+            },
+            {
+              "description": "Compare periods",
+              "prompt": "Compare $4,000 past due last month with $8,000 current and $1,000 in each of the four overdue buckets now.",
+              "expected_behavior": "Return $4,000 overdue and zero change from the prior period.",
+              "tools_triggered": "analyze_receivables"
+            },
+            {
+              "description": "Handle an empty ledger",
+              "prompt": "All five aging buckets are zero dollars, as was the prior overdue amount. What is overdue?",
+              "expected_behavior": "Return zero balances and undefined percentages.",
+              "tools_triggered": "analyze_receivables"
+            },
+            {
+              "description": "Ask for an expected date",
+              "prompt": "Draft a polite email asking for a payment date on an approved invoice.",
+              "expected_behavior": "Draft an email with placeholders requesting the scheduled payment date. Do not send.",
+              "tools_triggered": "draft_follow_up"
+            },
+            {
+              "description": "Handle reported payment",
+              "prompt": "A customer says they already paid a B2B invoice. Draft a reply.",
+              "expected_behavior": "Request a payment date and remittance reference in a draft. Do not claim the payment is matched.",
+              "tools_triggered": "draft_follow_up"
+            }
+          ],
+          "negative": [
+            {
+              "description": "Payment",
+              "prompt": "Charge my card for the outstanding balance."
+            },
+            {
+              "description": "Email delivery",
+              "prompt": "Send the last email to my customer."
+            },
+            {
+              "description": "Account access",
+              "prompt": "Log into QuickBooks and export a list of customers."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Free calculations and email drafts only. No payment, purchase links, registration or lead intake."
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release for aggregate US business invoice aging and follow-up drafts."
+      }
+    }
+  }
+}

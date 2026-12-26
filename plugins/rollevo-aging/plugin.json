@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rollevo-aging",
+  "version": "1.3.0",
+  "description": "Calculate US business receivables aging and draft a follow-up using aggregate balances and status only.",
+  "author": {
+    "name": "Rollevo",
+    "url": "https://rollevo.com/"
+  },
+  "homepage": "https://rollevo.com/agents/",
+  "repository": "https://github.com/Hami-Tahm/rollevo-integrations"
+}
