@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.rollevo/aging",
+  "title": "Rollevo Aging",
+  "description": "Analyze USD receivables aging, compare periods and draft unsent follow-ups. Read-only.",
+  "websiteUrl": "https://rollevo.com/agents/",
+  "repository": {
+    "url": "https://github.com/Hami-Tahm/rollevo-integrations",
+    "source": "github"
+  },
+  "version": "1.3.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rollevo.com/api/rollevo.mcp"
+    }
+  ]
+}

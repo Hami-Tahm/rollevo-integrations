@@ -1,0 +1,214 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Rollevo public AR utilities for US businesses",
+    "version": "1.0.0",
+    "description": "Use five USD aging totals or one invoice status. No personal details, files, billing or email delivery."
+  },
+  "servers": [
+    {
+      "url": "https://rollevo.com"
+    }
+  ],
+  "paths": {
+    "/api/public/analyze_receivables/": {
+      "post": {
+        "operationId": "analyze_receivables",
+        "description": "Calculate total open, overdue and over-60-day USD balances and their shares of open AR. Compare past due with a prior period if supplied. Requires all five aggregate business balances. No names, files or invoice IDs are accepted.",
+        "x-openai-isConsequential": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "current_usd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "multipleOf": 0.01,
+                    "description": "Open and not yet overdue"
+                  },
+                  "days_1_30_usd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "multipleOf": 0.01,
+                    "description": "1 through 30 days past due"
+                  },
+                  "days_31_60_usd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "multipleOf": 0.01,
+                    "description": "31 through 60 days past due"
+                  },
+                  "days_61_90_usd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "multipleOf": 0.01,
+                    "description": "61 through 90 days past due"
+                  },
+                  "days_91_plus_usd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "multipleOf": 0.01,
+                    "description": "More than 90 days past due"
+                  },
+                  "previous_past_due_usd": {
+                    "description": "Comparable prior period total past due",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000000,
+                    "multipleOf": 0.01
+                  }
+                },
+                "required": [
+                  "current_usd",
+                  "days_1_30_usd",
+                  "days_31_60_usd",
+                  "days_61_90_usd",
+                  "days_91_plus_usd"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Read-only result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "open_usd": {
+                      "type": "number"
+                    },
+                    "past_due_usd": {
+                      "type": "number"
+                    },
+                    "over_60_usd": {
+                      "type": "number"
+                    },
+                    "percent_open_past_due": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "percent_open_over_60": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "method": {
+                      "type": "string"
+                    },
+                    "past_due_change_usd": {
+                      "type": "number"
+                    },
+                    "past_due_change_percent": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "open_usd",
+                    "past_due_usd",
+                    "over_60_usd",
+                    "percent_open_past_due",
+                    "percent_open_over_60",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          }
+        }
+      }
+    },
+    "/api/public/draft_follow_up/": {
+      "post": {
+        "operationId": "draft_follow_up",
+        "description": "Draft an invoice email with placeholders. Returns text for review and never emails customers.",
+        "x-openai-isConsequential": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "missing_document",
+                      "approved",
+                      "disputed",
+                      "payment_reported"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Read-only result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subject": {
+                      "type": "string"
+                    },
+                    "body": {
+                      "type": "string"
+                    },
+                    "sent": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "subject",
+                    "body",
+                    "sent"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          }
+        }
+      }
+    }
+  }
+}

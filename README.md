@@ -4,6 +4,23 @@
 
 > We have 12 unpaid B2B invoices across four customers totaling USD 42,000. All are 15–90 days overdue, with no disputes or factoring. Would a Recovery Sprint fit?
 
+## Read-only utilities for US businesses
+
+For analysis and drafting only, select **rollevo-aging** from the Claude Code or Codex marketplace below. Choose one connector to avoid duplicate tool names. This variant has two tools, no sign-in, no service requests and no billing. Provide aggregate USD totals only. Never provide customer names or invoice files.
+
+- [Public OpenAPI 3.1](https://rollevo.com/openapi.json) for HTTP clients and custom actions
+- [Plugin download](https://rollevo.com/assets/rollevo-readonly.zip) and [sample session](https://rollevo.com/agents/)
+- Streamable HTTP endpoint `https://rollevo.com/api/rollevo.mcp` without authentication
+- Claude Code after marketplace setup: `claude plugin install rollevo-aging@rollevo-tools`
+- Codex CLI after marketplace setup: `codex plugin add rollevo-aging@rollevo-tools`
+
+```sh
+curl https://rollevo.com/api/public/analyze_receivables/ -H 'Content-Type: application/json' -d '{"current_usd":20000,"days_1_30_usd":8000,"days_31_60_usd":4000,"days_61_90_usd":2000,"days_91_plus_usd":1000}'
+curl https://rollevo.com/api/public/draft_follow_up/ -H 'Content-Type: application/json' -d '{"status":"missing_document"}'
+```
+
+The first example returns $15,000 past due out of $35,000 open (42.86%). The second returns an unsent draft with placeholders. The separate full-service connector below includes service requests and private checkout lookup.
+
 ## Install one way
 
 **Remote MCP** — add `https://rollevo.com/api/mcp/` as a Streamable HTTP server in a compatible client. Keep the trailing slash. No account is required for the fit check. [Official registry record](https://registry.modelcontextprotocol.io/v0.1/servers/com.rollevo%2Freceivables/versions/latest).
