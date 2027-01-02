@@ -4,6 +4,12 @@
 
 > We have 12 unpaid B2B invoices across four customers totaling USD 42,000. All are 15–90 days overdue, with no disputes or factoring. Would a Recovery Sprint fit?
 
+## Connect a read-only assistant
+
+[Install for Cursor or VS Code and see ten setup guides](https://rollevo.com/agents/#install). Confirm the server URL is `https://rollevo.com/api/rollevo.mcp`. Select one installation method to avoid duplicate tool names.
+
+Three focused skills work with the same two read-only tools. [Review aging](skills/rollevo-aging-review/SKILL.md), [compare two reporting periods](skills/rollevo-period-comparison/SKILL.md), or [draft an unsent reminder](skills/rollevo-invoice-follow-up/SKILL.md). Use aggregate balances only.
+
 ## Check the connectors before installing
 
 | Connector | Tools and health | Install instructions |
@@ -78,7 +84,7 @@ Read the [privacy policy](https://rollevo.com/privacy/) before requesting a revi
 
 ## Free aging analysis for Gemini CLI and Grok
 
-These integrations use the read-only endpoint `https://rollevo.com/api/receivables/`. It offers two tools, `analyze_receivables` and `draft_follow_up`. Use aggregate USD balances only. No signup, file uploads, emails sent or payment actions. The full service connector above is separate.
+These integrations use the read-only endpoint `https://rollevo.com/api/rollevo.mcp`. It offers two tools, `analyze_receivables` and `draft_follow_up`. Use aggregate USD balances only. No signup, file uploads, emails sent or payment actions. The full service connector above is separate.
 
 ### Gemini CLI
 ```sh
@@ -97,4 +103,4 @@ curl -fsS https://api.grok.com/v1/responses \
 Expected figures for the sample: $35,000 open, $15,000 overdue (42.86%), $3,000 over 60 days, and a $3,000 increase in past due (25%).
 
 ### Grok Build and Agent Plugins
-[Download the Agent Plugin ZIP](https://github.com/Hami-Tahm/rollevo-integrations/releases/download/v1.2.0/rollevo-agent-plugin.zip) or use this repository at its root. The Agent Plugins 1.0 manifests (plugin.json and mcp.json) expose the free, read-only tools. If your client accepts a URL instead, add https://rollevo.com/api/rollevo.mcp as a Streamable HTTP MCP server without credentials. [Watch the sample MCP session](https://rollevo.com/assets/rollevo-mcp-walkthrough.mp4).
+[Download the Agent Plugin ZIP](https://github.com/Hami-Tahm/rollevo-integrations/releases/download/v1.4.0/rollevo-readonly.zip) or use this repository at its root. The Agent Plugins 1.0 manifests (plugin.json and mcp.json) expose the free, read-only tools. If your client accepts a URL instead, add https://rollevo.com/api/rollevo.mcp as a Streamable HTTP MCP server without credentials. [Watch the sample MCP session](https://rollevo.com/assets/rollevo-mcp-walkthrough.mp4).

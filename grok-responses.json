@@ -3,7 +3,7 @@
   "input":"Use Rollevo to analyze these open business receivables in USD: 20000 current, 8000 at 1–30 days overdue, 4000 at 31–60, 2000 at 61–90 and 1000 at 91+ days. Prior past due was 12000. Report the percentage past due and the change.",
   "tools":[{
     "type":"mcp",
-    "server_url":"https://rollevo.com/api/receivables/",
+    "server_url":"https://rollevo.com/api/rollevo.mcp",
     "server_label":"rollevo",
     "allowed_tools":["analyze_receivables","draft_follow_up"]
   }]

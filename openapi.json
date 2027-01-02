@@ -13,7 +13,7 @@
     "/api/agent/get_services/": {
       "post": {
         "operationId": "get_services",
-        "description": "Compare Rollevo services, US pricing, payment milestones and the free review.",
+        "description": "Use with no arguments for service discovery, pricing or partner options. Returns scope, fees, limits and links for one-time Recovery Sprint, recurring Managed AR and finance partners. Does not request a review or enroll anyone.",
         "x-openai-isConsequential": false,
         "requestBody": {
           "required": true,
@@ -51,7 +51,7 @@
     "/api/agent/check_sprint_fit/": {
       "post": {
         "operationId": "check_sprint_fit",
-        "description": "Screen a US B2B backlog using aggregate numbers only. No customer names or files.",
+        "description": "Check a U.S. B2B invoice batch against Sprint limits. Customers cannot exceed invoices. Ask for missing facts. Returns potential_fit or review_needed with reasons, not approval. No contact information, file upload or submission.",
         "x-openai-isConsequential": false,
         "requestBody": {
           "required": true,
@@ -75,10 +75,12 @@
                   "total_usd": {
                     "type": "number",
                     "exclusiveMinimum": 0,
-                    "maximum": 10000000000
+                    "maximum": 10000000000,
+                    "description": "Total overdue amount in USD for the selected invoices, excluding current balances"
                   },
                   "all_15_to_90_days_overdue": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "True only if each selected invoice is 15 to 90 days past due inclusive"
                   },
                   "factored": {
                     "type": "boolean",
@@ -126,7 +128,7 @@
     "/api/agent/draft_follow_up/": {
       "post": {
         "operationId": "draft_follow_up",
-        "description": "Draft an invoice email with placeholders. Returns text for review and never emails customers.",
+        "description": "Use when the user wants an invoice reminder or a clarification email. Ask which status applies if unclear. Returns a subject, a body with placeholders and sent=false. Never sends, verifies payment or changes invoice records. Do not supply names or invoice details.",
         "x-openai-isConsequential": false,
         "requestBody": {
           "required": true,
@@ -142,7 +144,8 @@
                       "approved",
                       "disputed",
                       "payment_reported"
-                    ]
+                    ],
+                    "description": "approved: ask for a scheduled date. missing_document: ask what is needed. disputed: request clarification. payment_reported: request a remittance reference, without assuming settlement."
                   }
                 },
                 "required": [
@@ -223,7 +226,7 @@
     "/api/agent/request_review/": {
       "post": {
         "operationId": "request_review",
-        "description": "Send a free review request to Rollevo only after showing the exact details and privacy URL and receiving explicit consent to share them for an email reply. US B2B only. Never include debtor data. Reuse request_id on retries.",
+        "description": "Send a free review request to Rollevo only after showing the exact details and privacy URL and receiving explicit consent to share them for an email reply. US B2B only. Never include debtor data. Returns a receipt only, never acceptance. Reuse request_id on retries.",
         "x-openai-isConsequential": true,
         "requestBody": {
           "required": true,
@@ -247,10 +250,12 @@
                   "total_usd": {
                     "type": "number",
                     "exclusiveMinimum": 0,
-                    "maximum": 10000000000
+                    "maximum": 10000000000,
+                    "description": "Total overdue amount in USD for the selected invoices, excluding current balances"
                   },
                   "all_15_to_90_days_overdue": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "True only if each selected invoice is 15 to 90 days past due inclusive"
                   },
                   "factored": {
                     "type": "boolean",
@@ -264,40 +269,47 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 100,
-                    "pattern": "^[^\\x00-\\x1F\\x7F]+$"
+                    "pattern": "^[^\\x00-\\x1F\\x7F]+$",
+                    "description": "Requester name, never a debtor"
                   },
                   "email": {
                     "type": "string",
                     "maxLength": 180,
                     "format": "email",
-                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                    "description": "Requester business email for the written response"
                   },
                   "company": {
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 150,
-                    "pattern": "^[^\\x00-\\x1F\\x7F]+$"
+                    "pattern": "^[^\\x00-\\x1F\\x7F]+$",
+                    "description": "Requesting business"
                   },
                   "state": {
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 60,
-                    "pattern": "^[^\\x00-\\x1F\\x7F]+$"
+                    "pattern": "^[^\\x00-\\x1F\\x7F]+$",
+                    "description": "Business location in the US"
                   },
                   "industry": {
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 80,
-                    "pattern": "^[^\\x00-\\x1F\\x7F]+$"
+                    "pattern": "^[^\\x00-\\x1F\\x7F]+$",
+                    "description": "Industry of requesting company"
                   },
                   "request_id": {
                     "type": "string",
                     "format": "uuid",
-                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "New UUID per confirmed request. Keep the same UUID for retries."
                   },
                   "consent": {
                     "type": "boolean",
-                    "const": true
+                    "const": true,
+                    "description": "Explicit permission to share the displayed details with Rollevo for an email reply"
                   }
                 },
                 "required": [
