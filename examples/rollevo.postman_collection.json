@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Rollevo | Read-only AR samples",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Check aging totals",
+      "request": {
+        "method": "POST",
+        "url": "https://rollevo.com/api/public/analyze_receivables/",
+        "header": [
+          {
+            "key": "x-rollevo-synthetic",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"current_usd\": 20000,\n  \"days_1_30_usd\": 8000,\n  \"days_31_60_usd\": 4000,\n  \"days_61_90_usd\": 2000,\n  \"days_91_plus_usd\": 1000\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Validate sample\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const result = pm.response.json();",
+              "  pm.expect(result).to.include({open_usd:35000,past_due_usd:15000,over_60_usd:3000,percent_open_past_due:42.86});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Draft only",
+      "request": {
+        "method": "POST",
+        "url": "https://rollevo.com/api/public/draft_follow_up/",
+        "header": [
+          {
+            "key": "x-rollevo-synthetic",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"missing_document\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Validate sample\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const result = pm.response.json();",
+              "  pm.expect(result.sent).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

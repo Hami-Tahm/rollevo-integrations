@@ -1,0 +1,94 @@
+{
+  "name": "Rollevo - Two independent US AR examples",
+  "nodes": [
+    {
+      "name": "Run sample manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "id": "f1d78bdb-dda5-4fe1-938d-36a2d53ca5f9",
+      "typeVersion": 1
+    },
+    {
+      "name": "Check aging totals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "3d4a7518-a0e1-4114-b0b4-b8fb7cbfed5e",
+      "position": [
+        320,
+        -120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://rollevo.com/api/public/analyze_receivables/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rollevo-synthetic",
+              "value": "1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"current_usd\": 20000,\n  \"days_1_30_usd\": 8000,\n  \"days_31_60_usd\": 4000,\n  \"days_61_90_usd\": 2000,\n  \"days_91_plus_usd\": 1000\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Draft only",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "14d4855e-8618-403f-b7a5-ec60134dea67",
+      "position": [
+        320,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://rollevo.com/api/public/draft_follow_up/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rollevo-synthetic",
+              "value": "1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"status\": \"missing_document\"\n}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Run sample manually": {
+      "main": [
+        [
+          {
+            "node": "Check aging totals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Draft only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
