@@ -6,9 +6,19 @@
 
 ## Connect a read-only assistant
 
-[Install for Cursor or VS Code and see ten setup guides](https://rollevo.com/agents/#install). Confirm the server URL is `https://rollevo.com/api/rollevo.mcp`. Select one installation method to avoid duplicate tool names.
+[Install for Cursor or VS Code and see 15 setup guides](https://rollevo.com/agents/#install). Confirm the server URL is `https://rollevo.com/api/rollevo.mcp`. Select one installation method to avoid duplicate tool names.
 
 Three focused skills work with the same two read-only tools. [Review aging](skills/rollevo-aging-review/SKILL.md), [compare two reporting periods](skills/rollevo-period-comparison/SKILL.md), or [draft an unsent reminder](skills/rollevo-invoice-follow-up/SKILL.md). Use aggregate balances only.
+
+## Try a finance workflow
+
+Download the [manual n8n workflow](examples/rollevo-n8n.json) or [Postman collection](examples/rollevo.postman_collection.json). Import the JSON file into the matching client and inspect both requests. Running the examples posts fictional totals and a separate status to Rollevo. Expect USD 15,000 overdue out of 35,000 and a draft with sent=false. No sign-in to Rollevo, scheduled jobs, email delivery or customer data. Keep x-rollevo-synthetic set to 1 for tests only. For business use, remove that header and use aggregate totals only.
+
+For Microsoft Copilot Studio or Dify see the [connection guide](https://rollevo.com/agents/#install). If your assistant already has the read-only MCP connection but lacks the skills, install just these three in a trusted project with the [Skills CLI](https://www.skills.sh/docs/cli).
+
+```sh
+npx skills add Hami-Tahm/rollevo-integrations --skill rollevo-aging-review rollevo-period-comparison rollevo-invoice-follow-up
+```
 
 ## Check the connectors before installing
 
