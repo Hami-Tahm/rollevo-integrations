@@ -6,7 +6,7 @@
 
 ## Connect a read-only assistant
 
-[Install for Cursor or VS Code and see 15 setup guides](https://rollevo.com/agents/#install). Confirm the server URL is `https://rollevo.com/api/rollevo.mcp`. Select one installation method to avoid duplicate tool names.
+[Install for Cursor or VS Code and see 17 setup guides](https://rollevo.com/agents/#install). Confirm the server URL is `https://rollevo.com/api/rollevo.mcp`. Select one installation method to avoid duplicate tool names.
 
 Three focused skills work with the same two read-only tools. [Review aging](skills/rollevo-aging-review/SKILL.md), [compare two reporting periods](skills/rollevo-period-comparison/SKILL.md), or [draft an unsent reminder](skills/rollevo-invoice-follow-up/SKILL.md). Use aggregate balances only.
 
@@ -19,6 +19,19 @@ For Microsoft Copilot Studio or Dify see the [connection guide](https://rollevo.
 ```sh
 npx skills add Hami-Tahm/rollevo-integrations --skill rollevo-aging-review rollevo-period-comparison rollevo-invoice-follow-up
 ```
+
+## Run the read-only tools from Vercel AI SDK or LangChain
+
+The [runnable JavaScript example](examples/mcp/verify.mjs) connects directly to the public aging MCP endpoint. It lists the two tools and runs both with fictional data in each client. No model calls, account keys or email delivery. Tested with Node 24. The n8n sample above was also run in an isolated n8n 2.50.24 instance.
+
+```sh
+git clone https://github.com/Hami-Tahm/rollevo-integrations.git
+cd rollevo-integrations/examples/mcp
+npm ci --ignore-scripts
+npm test
+```
+
+Expect four passes. The Vercel AI SDK uses the original names. The LangChain adapter in this example adds the server prefix, e.g. `rollevo_analyze_receivables`. The synthetic header marks these as tests. Keep it on test requests and omit it for normal usage.
 
 ## Check the connectors before installing
 
