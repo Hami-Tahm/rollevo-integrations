@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Rollevo public AR utilities for US businesses",
-    "version": "1.0.0",
+    "version": "1.4.0",
     "description": "Use five USD aging totals or one invoice status. No personal details, files, billing or email delivery."
   },
   "servers": [
@@ -14,7 +14,7 @@
     "/api/public/analyze_receivables/": {
       "post": {
         "operationId": "analyze_receivables",
-        "description": "Calculate total open, overdue and over-60-day USD balances and their shares of open AR. Compare past due with a prior period if supplied. Requires all five aggregate business balances. No names, files or invoice IDs are accepted.",
+        "description": "Use for an aging summary or change in past-due U.S. B2B receivables. Supply all five non-overlapping USD totals, including explicit zeros. Ask for missing buckets. Returns open, overdue and over-60 amounts and shares. Prior overdue total enables change calculations. Null means an undefined percentage. No invoice lookup, files, names or forecasts.",
         "x-openai-isConsequential": false,
         "requestBody": {
           "required": true,
@@ -59,7 +59,7 @@
                     "description": "More than 90 days past due"
                   },
                   "previous_past_due_usd": {
-                    "description": "Comparable prior period total past due",
+                    "description": "Prior overdue USD total for the same portfolio, excluding current. Omit if unknown.",
                     "type": "number",
                     "minimum": 0,
                     "maximum": 10000000000,
@@ -87,21 +87,26 @@
                   "type": "object",
                   "properties": {
                     "open_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "USD, rounded to cents"
                     },
                     "past_due_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "USD, rounded to cents"
                     },
                     "over_60_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "USD, rounded to cents"
                     },
                     "percent_open_past_due": {
+                      "description": "Percentage points, or null when the denominator is zero",
                       "type": [
                         "number",
                         "null"
                       ]
                     },
                     "percent_open_over_60": {
+                      "description": "Percentage points, or null when the denominator is zero",
                       "type": [
                         "number",
                         "null"
@@ -111,9 +116,11 @@
                       "type": "string"
                     },
                     "past_due_change_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "USD, rounded to cents"
                     },
                     "past_due_change_percent": {
+                      "description": "Percentage points, or null when the denominator is zero",
                       "type": [
                         "number",
                         "null"
@@ -145,7 +152,7 @@
     "/api/public/draft_follow_up/": {
       "post": {
         "operationId": "draft_follow_up",
-        "description": "Draft an invoice email with placeholders. Returns text for review and never emails customers.",
+        "description": "Use when the user wants an invoice reminder or a clarification email. Ask which status applies if unclear. Returns a subject, a body with placeholders and sent=false. Never sends, verifies payment or changes invoice records. Do not supply names or invoice details.",
         "x-openai-isConsequential": false,
         "requestBody": {
           "required": true,
@@ -161,7 +168,8 @@
                       "approved",
                       "disputed",
                       "payment_reported"
-                    ]
+                    ],
+                    "description": "approved: ask for a scheduled date. missing_document: ask what is needed. disputed: request clarification. payment_reported: request a remittance reference, without assuming settlement."
                   }
                 },
                 "required": [

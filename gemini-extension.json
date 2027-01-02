@@ -1,6 +1,6 @@
 {
   "name":"rollevo",
-  "version":"1.2.0",
+  "version":"1.4.0",
   "description":"Analyze US business receivables by aging bucket and draft invoice follow-ups without uploading customer records.",
-  "mcpServers":{"rollevo":{"httpUrl":"https://rollevo.com/api/receivables/","includeTools":["analyze_receivables","draft_follow_up"]}}
+  "mcpServers":{"rollevo":{"httpUrl":"https://rollevo.com/api/rollevo.mcp","includeTools":["analyze_receivables","draft_follow_up"]}}
 }
