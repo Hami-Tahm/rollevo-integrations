@@ -4,6 +4,15 @@
 
 > We have 12 unpaid B2B invoices across four customers totaling USD 42,000. All are 15–90 days overdue, with no disputes or factoring. Would a Recovery Sprint fit?
 
+## Check the connectors before installing
+
+| Connector | Tools and health | Install instructions |
+| --- | --- | --- |
+| Read-only aging and unsent drafts | [Glama · Rollevo Aging](https://glama.ai/mcp/connectors/com.rollevo/aging) | [MCPRush · two tools](https://mcprush.com/hami-tahm-2/rollevo-aging-mcp) |
+| Service inquiries and approved client requests | [Glama · Rollevo](https://glama.ai/mcp/connectors/com.rollevo/receivables) | [MCPRush · five tools](https://mcprush.com/rollevo/rollevo-mcp) |
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/hami-tahm-rollevo-integrations-8msphw?v=32e1ec3de81ed1aa955cb847c0ab3b7f)](https://m8ven.ai/mcp/hami-tahm-rollevo-integrations-8msphw?s=readme&mp=tr0po0.hfiL9tEEMM_U8X4i9QEQPj)
+
 ## License and scope
 
 The [MIT License](./LICENSE) covers the integration files in this repository, including the plugin manifests, MCP configuration, OpenAPI definitions, skills, examples and accompanying documentation.
