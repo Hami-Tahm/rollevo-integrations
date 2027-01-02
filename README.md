@@ -4,6 +4,14 @@
 
 > We have 12 unpaid B2B invoices across four customers totaling USD 42,000. All are 15–90 days overdue, with no disputes or factoring. Would a Recovery Sprint fit?
 
+## License and scope
+
+The [MIT License](./LICENSE) covers the integration files in this repository, including the plugin manifests, MCP configuration, OpenAPI definitions, skills, examples and accompanying documentation.
+
+**Brand assets are excluded.** Tahm Digital Ventures Inc. reserves all rights in the Rollevo name, trademarks, logos and artwork, including all images under [assets](./assets/) and [plugins/rollevo-aging/assets](./plugins/rollevo-aging/assets/). No trademark rights are granted. When distributing your own version, replace the logos and update the branding references unless you have separate permission.
+
+Rollevo’s backend, business logic, customer data and hosted services remain proprietary and outside the scope of this license. The public API definitions describe how to connect to the service. They grant no access to private systems or data.
+
 ## Read-only utilities for US businesses
 
 For analysis and drafting only, select **rollevo-aging** from the Claude Code or Codex marketplace below. Choose one connector to avoid duplicate tool names. This variant has two tools, no sign-in, no service requests and no billing. Provide aggregate USD totals only. Never provide customer names or invoice files.
